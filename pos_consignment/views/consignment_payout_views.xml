@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_consignment_payout_form" model="ir.ui.view">
+        <field name="name">consignment.payout.form</field>
+        <field name="model">consignment.payout</field>
+        <field name="arch" type="xml">
+            <form string="Payout Penitip">
+                <header>
+                    <button name="action_get_sold_items" string="Tarik Data Barang Laku" type="object" class="btn-secondary" invisible="state != 'draft'"/>
+                    
+                    <button name="action_confirm_payout" string="Konfirmasi Lunas" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    
+                    <field name="state" widget="statusbar" statusbar_visible="draft,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="date_payout" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Detail Barang Laku (Dari Kasir)">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="qty"/>
+                                    <field name="amount" string="Total Hak Penitip (Modal)"/>
+                                    <field name="price_subtotal" sum="Total Payout" invisible="1"/> 
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_amount" class="oe_subtotal_footer_separator" widget="monetary"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_consignment_payout_list" model="ir.ui.view">
+        <field name="name">consignment.payout.list</field>
+        <field name="model">consignment.payout</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Payout" decoration-success="state == 'paid'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="date_payout"/>
+                <field name="total_amount" sum="Total Keseluruhan"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'"/>
+            </list>
+        </field>
+    </record>
+</odoo>

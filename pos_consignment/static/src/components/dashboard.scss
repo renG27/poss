@@ -1,0 +1,24 @@
+.o_consignment_dashboard {
+    /* --- TAMBAHKAN 3 BARIS INI UNTUK SCROLL --- */
+    overflow-y: auto;
+    max-height: 100vh;
+    padding-bottom: 100px; 
+    /* ------------------------------------------ */
+
+    .card {
+        transition: transform 0.2s ease-in-out;
+        &:hover {
+            transform: translateY(-3px);
+        }
+    }
+    .form-select:focus {
+        box-shadow: none;
+    }
+    .table > :not(caption) > * > * {
+        padding: 1.2rem 0.5rem;
+    }
+    input::placeholder {
+        font-size: 0.85rem;
+        opacity: 0.6;
+    }
+}

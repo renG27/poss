@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_live_session,live.session.access,model_live_session,base.group_user,1,1,1,1
+access_live_session_line,live.session.line.access,model_live_session_line,base.group_user,1,1,1,1
+access_consignment_payout,consignment.payout.access,model_consignment_payout,base.group_user,1,1,1,1
+access_consignment_payout_line,consignment.payout.line.access,model_consignment_payout_line,base.group_user,1,1,1,1
+access_dashboard_api,consignment.dashboard.api.access,model_consignment_dashboard_api,base.group_user,1,1,1,1
+access_consignment_intake,consignment.intake.access,model_consignment_intake,base.group_user,1,1,1,1
+access_consignment_intake_line,consignment.intake.line.access,model_consignment_intake_line,base.group_user,1,1,1,1
+access_consignment_intake_line_attr,consignment.intake.line.attr.access,model_consignment_intake_line_attribute,base.group_user,1,1,1,1
+access_live_session_order,live.session.order.access,model_live_session_order,base.group_user,1,1,1,1
+access_live_session_order_line,live.session.order.line.access,model_live_session_order_line,base.group_user,1,1,1,1

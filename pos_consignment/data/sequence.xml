@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_consignment_product" model="ir.sequence">
+            <field name="name">SKU Consignment Product</field>
+            <field name="code">consignment.product.seq</field>
+            <field name="prefix"></field> 
+            <field name="padding">6</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_consignment_payout" model="ir.sequence">
+            <field name="name">Consignment Payout Reference</field>
+            <field name="code">consignment.payout.seq</field>
+            <field name="prefix">PAY/%(y)s/%(month)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_consignment_item_form" model="ir.sequence">
+            <field name="name">Form Penerimaan Konsinyasi</field>
+            <field name="code">consignment.item.seq</field>
+            <field name="prefix">IN/KNS/%(y)s/%(month)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_consignment_intake" model="ir.sequence">
+            <field name="name">Sequence Penerimaan Borongan</field>
+            <field name="code">consignment.intake.seq</field>
+            <field name="prefix">INTK/%(y)s/%(month)s/</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>
